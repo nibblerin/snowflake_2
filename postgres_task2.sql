@@ -1,11 +1,12 @@
 --In order for this code to work I made several assumptions:
 --1. The procedure test_2 has a signature: date - timestamp(z) - date, so i must parse the values as the corresponding types, otherwise the values from VALUES would be parsed as text, and calling test_2 with the signature would break (postgres would not find a matching procedure, because it does not implicitly cast text to date/timestamp)
---2. the code is not a stored procedure: i assumed it is not used further. so there is no need to store it
---3. test_2 procedure does not have a commit inside
---4. timestamp in postgres has 1 microsecond accuracy so 2025-02-12 09:38:25.999982000 would be 2025-02-12 09:38:25.999982 and etc
---5. number of the step step_id is used so that in case the order of calling is not date ascending 
---6. not an assumption but an observation: each call's 3rd argument  equals the previous call's 1st argument
-DO $$
+--2. test_2 procedure does not have a commit inside
+--3. timestamp in postgres has 1 microsecond accuracy so 2025-02-12 09:38:25.999982000 would be 2025-02-12 09:38:25.999982 and etc
+--4. number of the step step_id is used so that in case the order of calling is not date ascending 
+--5. not an assumption but an observation: each call's 3rd argument  equals the previous call's 1st argument
+CREATE OR REPLACE PROCEDURE run_test_2()
+LANGUAGE plpgsql
+AS $$
 DECLARE
     r RECORD;
 BEGIN
