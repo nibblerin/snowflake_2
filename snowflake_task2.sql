@@ -1,8 +1,12 @@
 -- assumptions made for this snowflake implementation:
 -- 1. test_2 has the signature (DATE, TIMESTAMP_NTZ, DATE).
--- 2. implemented as an anonymous Snowflake Scripting block 
--- 3. again each call's 3rd argument equals the previous call's 1st argument 
-EXECUTE IMMEDIATE $$
+-- 2. again each call's 3rd argument equals the previous call's 1st argument 
+-- 3. can return "done" for traceability
+CREATE OR REPLACE PROCEDURE run_test_2()
+RETURNS STRING
+LANGUAGE SQL
+AS
+$$
 DECLARE
     c1 CURSOR FOR 
         SELECT 
@@ -45,5 +49,6 @@ BEGIN
         
         CALL test_2(:v_p1, :v_p2, :v_p3);
     END FOR;
+    RETURN NULL;
 END;
 $$;
